@@ -7,6 +7,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 ### Added
 - `GET /arena/ladder` `poolWallet` field so clients can deep-link to Solscan.
 
+## [0.3.0]
+### Added
+- Login streak in the daily surface: quest state now exposes `streak` + `lastDaily`, and claiming `login` pays a 7-day calendar reward (Day 7 = Ultra Ball) and returns the new streak.
+### Changed
+- Flat login reward replaced by the streak track. Streak is stored inside the existing daily state and carried across day rollover — no schema change.
+
 ## [0.2.0] - 2026-07-06
 ### Added
 - SDK `arena` namespace: `opponents`, `attack`, `setDefense`, `ladder`.

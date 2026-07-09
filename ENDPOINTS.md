@@ -149,19 +149,36 @@ Season leaderboard plus live pool balance.
 
 ---
 
-## Quests
+## Quests & daily
 
 ### `GET /quests`
 
-Daily, weekly, and achievement state.
+Daily, weekly, and achievement state, including the login streak.
 
-**Response `200`** — `{ daily: [...], weekly: [...], achievements: [...] }`
+**Response `200`** — `{ daily: [...], weekly: [...], achievements: [...], streak, lastDaily }`
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `streak` | number | Login streak as of the last login claim. Carried across day rollover; stored inside the daily state, no schema change. |
+| `lastDaily` | string \| null | UTC date of the last login claim — lets clients tell an intact chain (yesterday) from a broken one. |
 
 ### `POST /quests/claim`
 
 Claim a completed quest reward (balls).
 
 **Body** — `{ questKey: string }` · **Responses** — `200` `{ granted }` · `409` `already_claimed`
+
+**Login streak:** claiming `login` walks a 7-day calendar instead of paying a flat ball. The chain advances only if the previous claim was yesterday; otherwise it resets to Day 1. The response includes the new `streak`.
+
+| Day | Reward |
+|-----|--------|
+| 1 | Poké Ball ×2 |
+| 2 | Great Ball ×1 |
+| 3 | 500 gold |
+| 4 | Great Ball ×2 |
+| 5 | 10 crystals |
+| 6 | Poké Ball ×3 |
+| 7 | **Ultra Ball ×1** — then the cycle repeats |
 
 ---
 
